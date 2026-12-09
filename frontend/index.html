@@ -1,0 +1,218 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160f12">
+    <title>Магазин Сказка — Тёмная лавка</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="game-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-emblem">⚜</div>
+                <div>
+                    <div class="brand-name">Магазин Сказка</div>
+                    <div class="brand-subtitle">Хроники торгового королевства</div>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <div class="resource">
+                    <span class="resource-icon">◈</span>
+                    <span class="resource-label">Казна</span>
+                    <strong id="gold-value">—</strong>
+                </div>
+                <div class="resource">
+                    <span class="resource-icon">♙</span>
+                    <span class="resource-label">Репутация</span>
+                    <strong id="reputation-value">—</strong>
+                </div>
+                <div class="resource">
+                    <span class="resource-icon">⌛</span>
+                    <span class="resource-label">Игровое время</span>
+                    <strong id="game-time">—</strong>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">✦</div>
+                <div>
+                    <div class="profile-title">Хозяин лавки</div>
+                    <div class="profile-rank">Начинающий торговец</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <aside class="sidebar parchment-panel">
+                <div class="panel-heading">
+                    <span>Управление</span>
+                    <span class="heading-ornament">✧</span>
+                </div>
+
+                <div class="store-card">
+                    <div class="store-icon">🏚</div>
+                    <div>
+                        <div class="store-name">Старая лавка</div>
+                        <div class="store-stage">Первый уровень</div>
+                    </div>
+                </div>
+
+                <nav class="main-nav" aria-label="Игровые разделы">
+                    <button class="nav-button active" data-section="shop">
+                        <span class="nav-icon">⌂</span>
+                        <span>Моя лавка</span>
+                    </button>
+                    <button class="nav-button" data-section="inventory">
+                        <span class="nav-icon">▤</span>
+                        <span>Склад и товары</span>
+                    </button>
+                    <button class="nav-button" data-section="suppliers">
+                        <span class="nav-icon">⚒</span>
+                        <span>Закупки</span>
+                    </button>
+                    <button class="nav-button" data-section="finance">
+                        <span class="nav-icon">◈</span>
+                        <span>Финансы</span>
+                    </button>
+                    <button class="nav-button" data-section="history">
+                        <span class="nav-icon">◷</span>
+                        <span>История операций</span>
+                    </button>
+                    <button class="nav-button" data-section="automation">
+                        <span class="nav-icon">⚙</span>
+                        <span>Автоматизация</span>
+                    </button>
+                    <button class="nav-button" data-section="development">
+                        <span class="nav-icon">♜</span>
+                        <span>Развитие</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <div class="sidebar-divider"></div>
+                    <div class="kingdom-label">Торговое королевство</div>
+                    <div class="kingdom-description">Большая история начинается с маленькой лавки.</div>
+                </div>
+            </aside>
+
+            <section class="world-column">
+                <div class="world-heading">
+                    <div>
+                        <div class="eyebrow">Ваше торговое владение</div>
+                        <h1 id="section-title">Старая лавка</h1>
+                        <p id="section-description">Добро пожаловать в ваше первое торговое владение</p>
+                    </div>
+                    <div class="day-indicator">
+                        <span class="day-icon">☼</span>
+                        <div>
+                            <strong id="day-label">Игровой мир</strong>
+                            <span>Сцена предварительного просмотра</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="world-frame">
+                    <div class="world-top-label">
+                        <span class="live-dot"></span>
+                        ИЗОМЕТРИЧЕСКАЯ СЦЕНА
+                    </div>
+
+                    <div id="game-world" class="game-world">
+                        <div class="scene-loading" id="scene-loading">
+                            <div class="loading-rune">✧</div>
+                            <div>Пробуждение старой лавки...</div>
+                        </div>
+                    </div>
+
+                    <div class="world-bottom-bar">
+                        <span>⚒ Старая торговая лавка</span>
+                        <span class="scene-status" id="scene-status">Подготовка сцены</span>
+                    </div>
+                </div>
+
+                <div class="action-bar parchment-panel">
+                    <div class="action-intro">
+                        <span class="eyebrow">Действия владельца</span>
+                        <strong>Управление лавкой</strong>
+                    </div>
+                    <button class="action-button" data-section="inventory">
+                        <span>▤</span> Товары
+                    </button>
+                    <button class="action-button" data-section="suppliers">
+                        <span>⚒</span> Заказать товары
+                    </button>
+                    <button class="action-button" data-section="finance">
+                        <span>◈</span> Казна
+                    </button>
+                </div>
+            </section>
+
+            <aside class="right-column">
+                <section class="parchment-panel right-panel">
+                    <div class="panel-heading">
+                        <span>Состояние лавки</span>
+                        <span class="heading-ornament">✧</span>
+                    </div>
+
+                    <div class="status-row">
+                        <span>Торговый этап</span>
+                        <strong>Ларёк</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Состояние</span>
+                        <strong class="status-ready">Подготовка</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Ассортимент</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Посетители</span>
+                        <strong>—</strong>
+                    </div>
+
+                    <div class="panel-separator"></div>
+
+                    <div class="panel-heading small-heading">
+                        <span>Последние события</span>
+                        <span class="heading-ornament">◷</span>
+                    </div>
+
+                    <div class="event-placeholder">
+                        <div class="event-rune">✦</div>
+                        <strong>Пока тихо...</strong>
+                        <p>Когда покупатели начнут заходить в лавку, здесь появятся новости о продажах и событиях.</p>
+                    </div>
+                </section>
+
+                <section class="parchment-panel objective-panel">
+                    <div class="panel-heading">
+                        <span>Путь торговца</span>
+                        <span class="heading-ornament">♜</span>
+                    </div>
+                    <div class="objective-icon">🏰</div>
+                    <strong>От ларька до торговой сети</strong>
+                    <p>Развивайте своё дело, расширяйте ассортимент и открывайте новые магазины.</p>
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-caption">Первый этап развития</div>
+                </section>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <span>✧ Магазин Сказка</span>
+            <span>Мир торговли и древней магии</span>
+            <span>Версия 0.1 · Разработка</span>
+        </footer>
+    </div>
+
+    <script type="module" src="/js/game.js"></script>
+    <script type="module" src="/js/api.js"></script>
+</body>
+</html>

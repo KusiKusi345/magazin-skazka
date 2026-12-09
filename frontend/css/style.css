@@ -1,0 +1,695 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #120d10;
+    --background-light: #211519;
+    --burgundy: #54252f;
+    --burgundy-light: #713743;
+    --emerald: #294d3d;
+    --emerald-light: #547b5b;
+    --bronze: #a47c45;
+    --gold: #d3b47c;
+    --parchment: #d8c49b;
+    --parchment-dark: #b69b6b;
+    --ink: #38281f;
+    --muted: #9c8970;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 20%, #392128 0%, transparent 55%),
+        var(--background);
+    color: #ead9b5;
+    font-family: 'Roboto', sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.game-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 82px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(90deg, #211316, #382026, #211316);
+    border-bottom: 1px solid #80613d;
+    box-shadow: 0 5px 25px #0008;
+    position: relative;
+    z-index: 2;
+}
+
+.brand,
+.profile,
+.resource,
+.store-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-emblem {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 32px;
+    border: 1px solid var(--bronze);
+    background: #321b20;
+    box-shadow: inset 0 0 12px #0008;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.brand-subtitle,
+.profile-rank {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #a58b73;
+}
+
+.topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.resource {
+    gap: 8px;
+}
+
+.resource-icon {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.resource-label {
+    color: #b8a58d;
+    font-size: 12px;
+}
+
+.resource strong {
+    color: #f0d7a1;
+    font-size: 14px;
+}
+
+.profile {
+    padding-left: 18px;
+    border-left: 1px solid #62443b;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--gold);
+    border: 1px solid var(--bronze);
+    background: #3b2627;
+}
+
+.profile-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.profile-rank {
+    margin-top: 3px;
+}
+
+.main-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px minmax(400px, 1fr) 260px;
+    gap: 18px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto;
+}
+
+.parchment-panel {
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 15%, #f0dfb8 0%, transparent 55%),
+        linear-gradient(145deg, #ddc99f, #c8ae7e);
+    border: 1px solid #987343;
+    outline: 1px solid #65472d;
+    outline-offset: -5px;
+    box-shadow: 0 10px 28px #0006, inset 0 0 20px #8e6d3d33;
+}
+
+.sidebar {
+    min-height: 650px;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #96774c88;
+    color: #493426;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.heading-ornament {
+    color: #916d39;
+}
+
+.store-card {
+    margin: 17px 0;
+    padding: 12px 9px;
+    background: #8d6a4430;
+    border: 1px solid #9a7b50;
+}
+
+.store-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: #61412e;
+    border: 1px solid #a98550;
+}
+
+.store-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.store-stage {
+    margin-top: 3px;
+    color: #715c40;
+    font-size: 11px;
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #49382a;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-button:hover {
+    background: #8b6a4430;
+    border-color: #9b784b;
+}
+
+.nav-button.active {
+    color: #f1dfb8;
+    background: linear-gradient(90deg, #56303a, #713e43);
+    border-color: #a67d4a;
+    box-shadow: inset 0 0 12px #0004;
+}
+
+.nav-icon {
+    width: 23px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.sidebar-divider,
+.panel-separator {
+    height: 1px;
+    background: #8b704b77;
+    margin: 15px 0;
+}
+
+.kingdom-label {
+    color: #62472d;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.kingdom-description {
+    margin-top: 5px;
+    color: #786347;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.world-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.world-heading {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.eyebrow {
+    color: #b18b5b;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.world-heading h1 {
+    margin: 3px 0;
+    color: #e6ca91;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 34px;
+}
+
+.world-heading p {
+    margin: 0;
+    color: #aa968e;
+    font-size: 12px;
+}
+
+.day-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #2a1b20;
+    border: 1px solid #74543b;
+}
+
+.day-icon {
+    color: #d4ae69;
+    font-size: 25px;
+}
+
+.day-indicator strong,
+.day-indicator span {
+    display: block;
+}
+
+.day-indicator strong {
+    font-size: 12px;
+    color: #e6ca91;
+}
+
+.day-indicator span:last-child {
+    margin-top: 4px;
+    color: #a48d7e;
+    font-size: 10px;
+}
+
+.world-frame {
+    min-height: 470px;
+    height: min(60vw, 610px);
+    max-height: 650px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: #100e12;
+    border: 2px solid #8e6a3f;
+    box-shadow: 0 15px 40px #0009, inset 0 0 35px #000;
+}
+
+.world-top-label {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    z-index: 1;
+    padding: 7px 10px;
+    color: #d5bd8d;
+    background: #21171bdc;
+    border: 1px solid #80613e;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    pointer-events: none;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #91aa68;
+    box-shadow: 0 0 9px #91aa68;
+}
+
+.game-world {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-world canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.scene-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    gap: 12px;
+    text-align: center;
+    color: #d9c18e;
+    background: #171116;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.loading-rune {
+    font-size: 42px;
+    animation: rune-glow 1.8s infinite alternate;
+}
+
+@keyframes rune-glow {
+    from { opacity: 0.4; transform: scale(0.9) rotate(0deg); }
+    to { opacity: 1; transform: scale(1.1) rotate(35deg); }
+}
+
+.world-bottom-bar {
+    min-height: 34px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    color: #cbb58d;
+    background: #21171b;
+    border-top: 1px solid #80613e;
+    font-size: 10px;
+}
+
+.scene-status {
+    color: #9eb58b;
+}
+
+.action-bar {
+    min-height: 78px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.action-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-right: auto;
+}
+
+.action-intro strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    color: #493426;
+}
+
+.action-button {
+    padding: 11px 12px;
+    color: #f0dfbd;
+    background: linear-gradient(145deg, #57303a, #382128);
+    border: 1px solid #a17b49;
+    cursor: pointer;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.action-button:hover {
+    background: #315440;
+    transform: translateY(-2px);
+}
+
+.action-button span {
+    margin-right: 5px;
+    color: #d5b477;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.right-panel,
+.objective-panel {
+    padding: 17px 14px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #92754b55;
+    color: #725a3f;
+    font-size: 11px;
+}
+
+.status-row strong {
+    color: #493426;
+    text-align: right;
+}
+
+.status-row .status-ready {
+    color: #436a43;
+}
+
+.small-heading {
+    font-size: 17px;
+}
+
+.event-placeholder {
+    padding: 24px 8px;
+    text-align: center;
+}
+
+.event-rune {
+    color: #9b7847;
+    font-size: 30px;
+}
+
+.event-placeholder strong {
+    display: block;
+    margin: 8px 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    color: #493426;
+}
+
+.event-placeholder p,
+.objective-panel p {
+    color: #796448;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.objective-icon {
+    margin: 14px 0 5px;
+    font-size: 30px;
+}
+
+.objective-panel > strong {
+    display: block;
+    color: #493426;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+}
+
+.progress-track {
+    height: 7px;
+    margin-top: 15px;
+    overflow: hidden;
+    background: #8d744f66;
+    border: 1px solid #9c7d4d;
+}
+
+.progress-fill {
+    width: 8%;
+    height: 100%;
+    background: linear-gradient(90deg, #426044, #77935c);
+}
+
+.progress-caption {
+    margin-top: 6px;
+    color: #796448;
+    font-size: 10px;
+}
+
+.footer {
+    min-height: 38px;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    color: #887363;
+    border-top: 1px solid #49302d;
+    background: #170f12;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 1150px) {
+    .main-layout {
+        grid-template-columns: 190px minmax(350px, 1fr);
+    }
+
+    .right-column {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sidebar {
+        grid-row: span 2;
+    }
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .topbar-center {
+        order: 3;
+        width: 100%;
+        justify-content: space-around;
+        gap: 8px;
+    }
+
+    .resource {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .resource-label {
+        display: none;
+    }
+
+    .profile {
+        padding-left: 8px;
+    }
+
+    .profile-title {
+        font-size: 13px;
+    }
+
+    .main-layout {
+        display: flex;
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 12px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-button {
+        font-size: 11px;
+        padding: 9px 6px;
+    }
+
+    .store-card {
+        margin: 10px 0;
+    }
+
+    .world-heading {
+        align-items: flex-start;
+    }
+
+    .world-heading h1 {
+        font-size: 27px;
+    }
+
+    .day-indicator {
+        display: none;
+    }
+
+    .world-frame {
+        min-height: 350px;
+        height: 75vw;
+        max-height: 500px;
+    }
+
+    .action-bar {
+        flex-wrap: wrap;
+    }
+
+    .action-intro {
+        width: 100%;
+    }
+
+    .action-button {
+        flex: 1;
+    }
+
+    .right-column {
+        display: flex;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+}
