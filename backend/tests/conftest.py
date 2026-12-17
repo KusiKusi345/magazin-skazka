@@ -1,4 +1,5 @@
 import os
+import time
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
@@ -37,6 +38,58 @@ def _require_test_database(connection) -> None:
         )
 
 
+def backend_pid(session) -> int:
+    _require_test_database(session)
+    return int(session.execute(text("SELECT pg_backend_pid()")).scalar_one())
+
+
+def wait_until_pid_blocked_by(
+    engine,
+    waiter_pid: int,
+    blocker_pid: int,
+    timeout: float = 5.0,
+) -> dict:
+    """
+    Ждёт, пока PostgreSQL покажет, что waiter_pid заблокирован blocker_pid.
+    """
+
+    deadline = time.monotonic() + timeout
+    last = None
+
+    with engine.connect() as connection:
+        _require_test_database(connection)
+
+        while time.monotonic() < deadline:
+            last = connection.execute(
+                text(
+                    """
+                    SELECT
+                        a.pid,
+                        a.state,
+                        a.wait_event_type,
+                        a.wait_event,
+                        pg_blocking_pids(a.pid) AS blockers
+                    FROM pg_stat_activity AS a
+                    WHERE a.pid = :pid
+                    """
+                ),
+                {"pid": waiter_pid},
+            ).mappings().first()
+
+            if last is not None:
+                blockers = list(last["blockers"] or [])
+                if blocker_pid in blockers:
+                    return dict(last)
+
+            time.sleep(0.05)
+
+    raise AssertionError(
+        "Второй процесс PostgreSQL не ожидает блокировку первого "
+        f"за {timeout:.1f} с. waiter_pid={waiter_pid}, "
+        f"blocker_pid={blocker_pid}, последнее состояние={last!r}"
+    )
+
+
 @pytest.fixture(scope="session")
 def test_engine():
     admin = create_engine(
@@ -63,6 +116,7 @@ def test_engine():
 
     from app.models import Base
 
+    Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
 
     yield engine
@@ -85,8 +139,9 @@ def db_factory(test_engine):
             session.execute(
                 text(
                     "TRUNCATE TABLE "
+                    "demand_coefficients, automation_events, automation_rules, "
                     "game_events, operation_items, operations, inventory, "
-                    "game_states, products, stores "
+                    "game_states, products, stores, owner_wallet "
                     "RESTART IDENTITY CASCADE"
                 )
             )

@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import GameEvent, Inventory, Product, Store
+from app.services.demand import load_coefficients, choose_weighted_item
 from app.services.economy import sell
 
 
@@ -89,6 +90,8 @@ def simulate_customers(
         "no_purchases": 0,
         "no_stock": 0,
     }
+
+    demand_coefficients = load_coefficients(db, store_id)
 
     current_day = start_day
     current_minute = start_minute
@@ -178,7 +181,11 @@ def simulate_customers(
             result["no_stock"] += 1
             continue
 
-        inventory, product = rng.choice(available)
+        inventory, product = choose_weighted_item(
+            rng,
+            available,
+            demand_coefficients,
+        )
         quantity = rng.randint(1, min(3, inventory.quantity))
 
         try:

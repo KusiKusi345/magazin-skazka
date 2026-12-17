@@ -15,6 +15,7 @@ from app.models import (
 )
 from app.schemas.game import GameAdvanceRequest
 from app.services.economy import create_store, purchase, sell
+from tests.conftest import backend_pid, wait_until_pid_blocked_by
 
 
 @contextmanager
@@ -164,10 +165,10 @@ def test_open_hours_simulate_several_visitors_in_one_step(db_factory):
 
     assert counts == {"no_purchase": 3, "purchase": 5}
     assert len(sales) == 5
-    assert sold == 11
-    assert sum(item.revenue for item in sales) == Decimal("880.00")
-    assert stock == 19
-    assert store.cash_balance == Decimal("9380.00")
+    assert sold == 13
+    assert sum(item.revenue for item in sales) == Decimal("1040.00")
+    assert stock == 17
+    assert store.cash_balance == Decimal("9540.00")
     assert store.reputation == 55
     assert {sale.id for sale in sales} == {
         event.operation_id
@@ -416,6 +417,7 @@ def test_manual_purchase_and_sale_commit_independently(db_factory):
 
 def test_parallel_advances_are_serialized_by_the_clock_lock(
     db_factory,
+    test_engine,
     monkeypatch,
 ):
     with open_db(db_factory) as session:
@@ -426,6 +428,8 @@ def test_parallel_advances_are_serialized_by_the_clock_lock(
     order = []
     entered = threading.Event()
     release = threading.Event()
+    second_pid_ready = threading.Event()
+    pids = {"first": None, "second": None}
 
     def slow(db, store_id, start_day, start_minute, elapsed_minutes):
         if "first-enter" not in order:
@@ -447,10 +451,11 @@ def test_parallel_advances_are_serialized_by_the_clock_lock(
 
     errors = []
 
-    def worker():
+    def first_worker():
         session = db_factory()
 
         try:
+            pids["first"] = backend_pid(session)
             advance_game_time(
                 store_id,
                 GameAdvanceRequest(minutes=30),
@@ -461,14 +466,35 @@ def test_parallel_advances_are_serialized_by_the_clock_lock(
         finally:
             session.close()
 
-    first = threading.Thread(target=worker)
-    second = threading.Thread(target=worker)
+    def second_worker():
+        session = db_factory()
+
+        try:
+            pids["second"] = backend_pid(session)
+            second_pid_ready.set()
+            advance_game_time(
+                store_id,
+                GameAdvanceRequest(minutes=30),
+                session,
+            )
+        except Exception as error:
+            errors.append(error)
+        finally:
+            session.close()
+
+    first = threading.Thread(target=first_worker)
+    second = threading.Thread(target=second_worker)
     first.start()
 
     try:
         assert entered.wait(5)
         second.start()
-        threading.Event().wait(0.5)
+        assert second_pid_ready.wait(5)
+        wait_until_pid_blocked_by(
+            test_engine,
+            waiter_pid=pids["second"],
+            blocker_pid=pids["first"],
+        )
         assert "second-enter" not in order
         release.set()
         first.join(10)
@@ -527,3 +553,41 @@ def test_advance_route_returns_saved_clock(db_factory):
     assert body["current_time"] == "20:45"
     assert body["total_minutes"] == 45
     assert snapshot(db_factory, store_id)["events"] == 0
+
+
+def test_get_game_returns_404_if_clock_missing(db_factory):
+    from fastapi.testclient import TestClient
+    from app.core.database import get_db
+    from app.main import app
+
+    session = db_factory()
+    try:
+        store = create_store(session, "Без часов", Decimal("1000.00"))
+        store_id = store.id
+    finally:
+        session.close()
+
+    def override():
+        inner = db_factory()
+        try:
+            yield inner
+        finally:
+            inner.close()
+
+    app.dependency_overrides[get_db] = override
+    try:
+        missing = TestClient(app).get(f"/api/stores/{store_id}/game")
+        assert missing.status_code == 404
+        assert missing.json()["detail"] == "Игровые часы не созданы"
+        created = TestClient(app).post(f"/api/stores/{store_id}/game")
+        loaded = TestClient(app).get(f"/api/stores/{store_id}/game")
+    finally:
+        app.dependency_overrides.clear()
+
+    assert created.status_code == 201
+    assert loaded.status_code == 200
+    body = loaded.json()
+    assert body["day_number"] == 1
+    assert body["current_time"] == "08:00"
+    assert body["minute_of_day"] == 480
+    assert snapshot(db_factory, store_id)["minute"] == 480

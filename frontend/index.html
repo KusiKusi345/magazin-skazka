@@ -26,6 +26,11 @@
                     <strong id="gold-value">—</strong>
                 </div>
                 <div class="resource">
+                    <span class="resource-icon">✦</span>
+                    <span class="resource-label">Кошелёк</span>
+                    <strong id="owner-wallet-value">—</strong>
+                </div>
+                <div class="resource">
                     <span class="resource-icon">♙</span>
                     <span class="resource-label">Репутация</span>
                     <strong id="reputation-value">—</strong>
@@ -41,7 +46,7 @@
                 <div class="profile-avatar">✦</div>
                 <div>
                     <div class="profile-title">Хозяин лавки</div>
-                    <div class="profile-rank">Начинающий торговец</div>
+                    <div class="profile-rank" id="profile-rank">Торговец</div>
                 </div>
             </div>
         </header>
@@ -90,6 +95,10 @@
                         <span class="nav-icon">♜</span>
                         <span>Развитие</span>
                     </button>
+                    <button class="nav-button" data-section="demand">
+                        <span class="nav-icon">◈</span>
+                        <span>Адаптация спроса</span>
+                    </button>
                 </nav>
 
                 <div class="sidebar-bottom">
@@ -110,7 +119,7 @@
                         <span class="day-icon">☼</span>
                         <div>
                             <strong id="day-label">Игровой мир</strong>
-                            <span>Сцена предварительного просмотра</span>
+                            <span id="world-day-caption">Игровые часы не загружены</span>
                         </div>
                     </div>
                 </div>
@@ -148,6 +157,12 @@
                     <button class="action-button" data-section="finance">
                         <span>◈</span> Казна
                     </button>
+                    <button class="action-button" data-section="shop">
+                        <span>⌛</span> Время
+                    </button>
+                    <button class="action-button" data-section="automation">
+                        <span>⚙</span> Автозакупки
+                    </button>
                 </div>
             </section>
 
@@ -160,20 +175,32 @@
 
                     <div class="status-row">
                         <span>Торговый этап</span>
-                        <strong>Ларёк</strong>
+                        <strong id="status-stage">—</strong>
                     </div>
                     <div class="status-row">
                         <span>Состояние</span>
-                        <strong class="status-ready">Подготовка</strong>
+                        <strong id="status-open" class="status-ready">—</strong>
                     </div>
                     <div class="status-row">
-                        <span>Ассортимент</span>
-                        <strong>—</strong>
+                        <span>Касса</span>
+                        <strong id="status-cash">—</strong>
                     </div>
                     <div class="status-row">
-                        <span>Посетители</span>
-                        <strong>—</strong>
+                        <span>Позиций в ассортименте</span>
+                        <strong id="status-sku">—</strong>
                     </div>
+                    <div class="status-row">
+                        <span>Посетители сегодня</span>
+                        <strong id="status-visitors">—</strong>
+                    </div>
+
+                    <div class="panel-separator"></div>
+
+                    <div class="panel-heading small-heading">
+                        <span>Ассортимент магазина</span>
+                        <span class="heading-ornament">▤</span>
+                    </div>
+                    <div id="status-assortment"></div>
 
                     <div class="panel-separator"></div>
 
@@ -181,12 +208,7 @@
                         <span>Последние события</span>
                         <span class="heading-ornament">◷</span>
                     </div>
-
-                    <div class="event-placeholder">
-                        <div class="event-rune">✦</div>
-                        <strong>Пока тихо...</strong>
-                        <p>Когда покупатели начнут заходить в лавку, здесь появятся новости о продажах и событиях.</p>
-                    </div>
+                    <div id="status-events"></div>
                 </section>
 
                 <section class="parchment-panel objective-panel">
@@ -195,12 +217,12 @@
                         <span class="heading-ornament">♜</span>
                     </div>
                     <div class="objective-icon">🏰</div>
-                    <strong>От ларька до торговой сети</strong>
-                    <p>Развивайте своё дело, расширяйте ассортимент и открывайте новые магазины.</p>
+                    <strong id="objective-title">От ларька до торговой сети</strong>
+                    <p id="objective-text">Развивайте своё дело, расширяйте ассортимент и открывайте новые магазины.</p>
                     <div class="progress-track">
-                        <div class="progress-fill"></div>
+                        <div class="progress-fill" id="objective-progress"></div>
                     </div>
-                    <div class="progress-caption">Первый этап развития</div>
+                    <div class="progress-caption" id="objective-caption">Ожидание данных о развитии</div>
                 </section>
             </aside>
         </main>

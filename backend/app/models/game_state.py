@@ -30,6 +30,10 @@ class GameState(Base):
             "total_minutes >= 0",
             name="ck_game_states_total_minutes",
         ),
+        CheckConstraint(
+            "last_expense_day >= 0",
+            name="ck_game_states_last_expense_day",
+        ),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -53,6 +57,12 @@ class GameState(Base):
     )
 
     total_minutes: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        nullable=False,
+    )
+
+    last_expense_day: Mapped[int] = mapped_column(
         Integer,
         default=0,
         nullable=False,

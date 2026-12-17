@@ -169,6 +169,9 @@ button {
     padding: 20px 14px;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 .panel-heading {
@@ -192,6 +195,36 @@ button {
     padding: 12px 9px;
     background: #8d6a4430;
     border: 1px solid #9a7b50;
+    min-width: 0;
+    max-width: 100%;
+    align-items: flex-start;
+}
+
+.store-card-body {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.store-card .store-name {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.store-card .store-switch,
+.store-card select[data-store-switch] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border: 1px solid #9a7b50;
+    background: #f4e6c8;
+    color: #38281f;
+    font: inherit;
 }
 
 .store-icon {
@@ -505,6 +538,66 @@ button {
     color: #436a43;
 }
 
+.status-row .status-closed {
+    color: #7a3b3b;
+}
+
+.status-row .status-error {
+    color: #7a3b3b;
+}
+
+.assortment-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 4px;
+    font-size: 11px;
+    color: #493426;
+}
+
+.assortment-table th,
+.assortment-table td {
+    padding: 6px 4px;
+    text-align: left;
+    border-bottom: 1px solid #92754b55;
+    vertical-align: top;
+}
+
+.assortment-table th {
+    color: #725a3f;
+    font-weight: 600;
+}
+
+.assortment-table td:nth-child(n+2) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.right-empty,
+.right-error {
+    padding: 12px 4px;
+    color: #796448;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.right-error {
+    color: #7a3b3b;
+}
+
+.right-event {
+    padding: 8px 0;
+    border-bottom: 1px solid #92754b44;
+    color: #493426;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.right-event strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #5a3d2c;
+}
+
 .small-heading {
     font-size: 17px;
 }
@@ -555,7 +648,7 @@ button {
 }
 
 .progress-fill {
-    width: 8%;
+    width: 0%;
     height: 100%;
     background: linear-gradient(90deg, #426044, #77935c);
 }
@@ -692,4 +785,12 @@ button {
         gap: 8px;
         justify-content: center;
     }
+}
+
+#api-game-panel table {
+    font-size: 13px;
+}
+
+#api-game-panel .api-filters label {
+    min-width: 140px;
 }

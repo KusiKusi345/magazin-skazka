@@ -20,7 +20,8 @@ class Operation(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "operation_type IN ('initial_capital', 'purchase', 'sale', 'withdrawal', 'expense')",
+            "operation_type IN ('initial_capital', 'purchase', 'sale', "
+            "'withdrawal', 'owner_deposit', 'expense')",
             name="ck_operation_type",
         ),
     )

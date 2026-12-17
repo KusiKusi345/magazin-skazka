@@ -6,6 +6,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    ForeignKey,
     Integer,
     Numeric,
     String,
@@ -22,6 +23,10 @@ class Store(Base):
         CheckConstraint(
             "reputation >= 0 AND reputation <= 100",
             name="ck_stores_reputation",
+        ),
+        CheckConstraint(
+            "stage IN ('kiosk', 'store', 'chain')",
+            name="ck_stores_stage",
         ),
     )
 
@@ -40,6 +45,12 @@ class Store(Base):
         String(30),
         default="kiosk",
         nullable=False,
+    )
+
+    parent_store_id: Mapped[int | None] = mapped_column(
+        ForeignKey("stores.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
     )
 
     cash_balance: Mapped[Decimal] = mapped_column(
